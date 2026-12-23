@@ -1,0 +1,88 @@
+:root{--bg:#F3F6F7;--surface:#FFFFFF;--ink:#1D3340;--muted:#4F636D;--line:#D3DEE2;--slate:#22404F;--accent:#E8791A;--amber:#F5B335;--on-accent:#1B1206;--hero-ink:#F4F8F9;--hero-muted:#B9CBD3;
+--serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A20;--surface:#17262E;--ink:#E8EEF0;--muted:#9DB0B8;--line:#2A3F49;--accent:#F59A3E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1A20;--surface:#17262E;--ink:#E8EEF0;--muted:#9DB0B8;--line:#2A3F49;--accent:#F59A3E;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--sans)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.6rem}
+h3{font-size:1.25rem;margin-bottom:.3rem}
+p{margin:0 0 1rem;max-width:62ch}
+section{padding:4.5rem 0}
+.lead{color:var(--muted);font-size:1.15rem}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:var(--slate);color:var(--hero-ink);padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;align-items:center;gap:1rem;min-height:64px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:700 1rem/1.1 var(--serif);white-space:nowrap}
+.brand img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:cover}
+.brand small{display:block;font:400 .72rem var(--sans);color:var(--hero-muted)}
+nav{margin-left:auto;display:flex;gap:1.1rem;overflow-x:auto;scrollbar-width:none;font-size:.95rem}
+nav a{text-decoration:none;padding:.5rem 0;white-space:nowrap;color:var(--hero-muted)}
+nav a:hover{color:#fff}
+@media(max-width:760px){.brand span small{display:none}.brand span{font-size:.9rem;white-space:normal;max-width:9rem}}
+/* hero: the roofline from the logo */
+.hero{background:var(--slate);color:var(--hero-ink);padding:2.5rem 0 5rem;position:relative;overflow:hidden}
+.roof{display:block;width:100%;height:auto;margin-bottom:-.5rem}
+.roof path,.roof rect{fill:none;stroke:var(--accent);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.3rem,6vw,4.1rem);font-weight:700}
+.hero h1 em{display:block;font-style:normal;font-weight:500;color:var(--amber);font-size:.55em;margin-top:.7rem}
+.hero p{color:var(--hero-muted);font-size:1.2rem;margin-top:1.2rem}
+.badge{background:#fff;border-radius:50%;width:min(300px,70vw);aspect-ratio:1;justify-self:center;padding:.4rem;box-shadow:0 0 0 6px rgba(245,179,53,.35)}
+.badge img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{display:inline-block;padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:700 1rem var(--sans)}
+.btn.main{background:var(--accent);color:var(--on-accent)}
+.btn.main:hover{background:var(--amber)}
+.btn.ghost{border-color:var(--hero-muted);color:var(--hero-ink);background:transparent}
+.btn.ghost:hover{border-color:#fff}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.badge{order:-1;width:180px}}
+/* welcome strip */
+.verse{background:var(--amber);color:#2A1C05;padding:1.3rem 0;text-align:center;font:500 1.15rem/1.5 var(--serif)}
+.verse small{display:block;font:700 .9rem var(--sans);margin-top:.2rem}
+/* schedule */
+.sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:2rem}
+.slot{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:6px;padding:1.2rem 1.3rem}
+.slot .time{font:700 1.7rem var(--serif);color:var(--accent)}
+.slot p{margin:0;color:var(--muted)}
+/* about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.beliefs{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.beliefs li{padding:.9rem 0;border-bottom:1px solid var(--line)}
+.beliefs b{font-family:var(--serif);font-size:1.1rem}
+.beliefs span{display:block;color:var(--muted)}
+/* ministries */
+.alt{background:var(--surface);border-block:1px solid var(--line)}
+.mins{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem 2.5rem;margin-top:2rem}
+.mins div{border-top:3px solid var(--slate);padding-top:.9rem}
+.mins p{color:var(--muted);margin:0}
+.mins small{font-weight:700;color:var(--accent)}
+/* events */
+.events{margin-top:2rem;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:90px 1fr;gap:1.2rem;padding:1.2rem 0;border-bottom:1px solid var(--line);align-items:center}
+.date{text-align:center;background:var(--slate);color:#fff;border-radius:6px;padding:.5rem .3rem;font:700 1.9rem/1 var(--serif)}
+.date small{display:block;font:700 .8rem var(--sans);color:var(--amber);margin-top:.2rem}
+.ev p{margin:0;color:var(--muted)}
+/* prayer */
+.pray{background:var(--slate);color:var(--hero-ink)}
+.pray .lead{color:var(--hero-muted)}
+form{display:grid;gap:1rem;max-width:560px;margin-top:1.5rem}
+label{font-weight:700;display:grid;gap:.35rem}
+input,textarea{font:400 1rem var(--sans);padding:.8rem .9rem;border-radius:6px;border:2px solid var(--line);background:#fff;color:#1D3340;width:100%}
+textarea{min-height:130px;resize:vertical}
+/* give + contact */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.5rem}
+.card dl{margin:1rem 0 0}
+.card dt{font-weight:700}
+.card dd{margin:0 0 .8rem;color:var(--muted)}
+footer{background:var(--slate);color:var(--hero-muted);padding:2.5rem 0 2rem;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between;align-items:center}
+footer b{color:#fff;font-family:var(--serif)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
